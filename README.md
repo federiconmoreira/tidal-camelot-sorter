@@ -6,7 +6,7 @@ Tidal no ofrece una función nativa para ordenar listas de reproducción por ton
 ## 🛠️ Solución (Pipeline ETL)
 Desarrollé un pipeline en Python que automatiza el proceso:
 1. **Extract**: Se importa el JSON exportado de la app TidalPlaylistManager.
-2. **Transform**: Se enriquecen los datos consultando la API de `songfinderdev` (basada en ISRC) para obtener la tonalidad Camelot. Se implementó un sistema de reintentos y guardado de *checkpoints* para manejar el *Rate Limiting* de la API (enfrentando errores 429).
+2. **Transform**: Se enriquecen los datos consultando la API de `songfinderdev` y getsongbpm.com (basada en ISRC) para obtener la tonalidad Camelot. Se implementó un sistema de reintentos y guardado de *checkpoints* para manejar el *Rate Limiting* de la API (enfrentando errores 429).
 3. **Load**: Se aplica un algoritmo de ordenamiento (1A, 1B, 2A...) y se divide el resultado en lotes de 99 canciones para evitar el error `412 Precondition Failed` de la API de Tidal.
 
 ## 🧠 Habilidades de QA y Datos aplicadas
